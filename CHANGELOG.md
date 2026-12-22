@@ -1,5 +1,60 @@
 # Changelog
 
+## v1.0.0 - 2026-12-22
+
+The first full release.
+
+**Updating from v0.1.0:** double-click `install.cmd` from this version, then
+click the NETDownLow icon once. It switches to the new version by itself, and
+running downloads carry on.
+
+### Faster
+
+- **Up to 64 connections** (was 32) on servers that limit the speed of each
+  connection. On our test server (256 KB/s per connection) a 96 MB file takes
+  9 s. With 32 connections it takes 13 s, with one connection 6 min 24 s.
+- **Downloads share one pool of connections.** The file closest to done goes
+  first, and no connection sits idle.
+- **Works on more sites.** NETDownLow asks for a file the way your browser
+  does, and handles links that work only once.
+- **Careful with strict servers.** Connections are opened only as fast as a
+  server accepts them. After a refusal, NETDownLow asks once more later, then
+  stops asking.
+
+### Easier
+
+- **New popup**, light and dark: the time left, a counter on the toolbar icon
+  and a notification when a download is done.
+- **A download is never lost.** Your browser keeps its copy on hold until
+  NETDownLow has confirmed it gets the same file. If a site needs your login
+  or allows only one connection, the browser carries on.
+- **Plain words.** Each message says what happened and what you can do.
+  Details, such as the speed of every connection, are one click away.
+- **Settings:** switch NETDownLow off for a while, choose the smallest file
+  size it handles, turn notifications on or off.
+- **Paste a link** to download it.
+- **Welcome page and setup guide** for the first minute.
+- **Updates itself.** After installing a new version, opening NETDownLow is
+  enough.
+- Cancel asks before it deletes a download.
+
+### Safer
+
+- **Your browser's warnings stay.** A download your browser has doubts about,
+  or an insecure download offered by a secure page, is never taken over.
+- **Download servers learn less.** They get the name of the site a link was
+  on, not the page's full address.
+- **Less is kept.** When a download is done, its address is forgotten.
+- NETDownLow cannot be switched on in private windows.
+- Its own pages cannot load anything from the internet.
+
+### Fixed
+
+- The numbers in the popup froze while two or more downloads were running.
+- Buttons in the popup could miss a click while a download was running.
+- "Show in folder" did nothing after a browser restart.
+- Partial files could stay behind in the Downloads folder.
+
 ## v0.1.0 - 2026-12-22
 
 First preview release, for Windows 10/11.
