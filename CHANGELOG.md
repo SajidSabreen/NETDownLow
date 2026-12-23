@@ -1,5 +1,126 @@
 # Changelog
 
+## v1.2.1 - 2026-12-23
+
+Safer. We tried again to break NETDownLow, and fixed what we found.
+
+**Updating:** open the new setup file, then click the NETDownLow icon once.
+
+### Fixed
+
+- The browser's extensions page no longer lists an error about "host
+  permissions". It did no harm.
+- Two files that come from the same address are both saved, and a file that
+  arrives very fast is no longer saved twice.
+- You get the video quality you picked, also when a website gives the same
+  data rate for all of them, and the sound that plays on every device.
+- Streams made with Apple's tools no longer have small errors in the picture,
+  and slide shows without sound keep their right length.
+- Recordings of live broadcasts: when pieces cannot be fetched, picture and
+  sound stay together, the gap keeps its real length, and NETDownLow tells you
+  how much is missing. Broadcasts whose newest piece comes a moment late are
+  recorded, too.
+- Streams whose clock jumps in the middle no longer get a long pause there.
+- The progress of a video no longer jumps ahead and back again.
+- Files get the name your browser shows for them.
+- If your browser asks you where to save a file and you choose another folder,
+  the browser keeps that download.
+- A paused download keeps what it has when another file with the same name
+  comes in.
+
+### Safer
+
+- **Scripts, documents with macros and shortcuts always stay with your
+  browser**, which knows them and warns about them. Programs from secure sites
+  are downloaded as before; a setting leaves them to your browser, too.
+- **Insecure downloads** are only taken over from an insecure page, or if you
+  paste the link. Your browser warns about the others.
+- A website cannot get NETDownLow into your network by sending your browser
+  there first, or with a frame inside another page.
+- A video that was refused for your safety is not offered to your browser
+  either.
+- Very long file names are shortened, because Windows does not check files
+  with very long names for viruses. If a file cannot be checked, your browser
+  downloads it.
+- A website can no longer stop your running downloads with an endless
+  address, or fill the memory with a video made for that.
+- Web pages cannot get at the list of your downloads, even if one breaks out
+  of its place in the browser.
+
+## v1.2.0 - 2026-12-23
+
+Videos.
+
+**Updating:** open the new setup file, then click the NETDownLow icon once.
+
+### Save the video on a page
+
+- **Open the page, press play, click the NETDownLow icon** and pick the
+  quality. The video arrives as one MP4 file in your Downloads folder.
+  Picture and sound that a website keeps apart are put together. Nothing is
+  re-encoded, so no quality is lost.
+- **With sound, without sound, or only the sound** (an M4A file).
+- **Streams:** HLS (.m3u8) and DASH (.mpd), also encrypted ones (AES-128),
+  and plain video files. Tried on Instagram, Facebook and our own test pages.
+- **Live broadcasts** (HLS) can be recorded until they end or you stop. A
+  recording that was cut short is kept.
+- **Copy the video's address** with the link button, or paste an .m3u8 or .mpd
+  link under "+".
+- **A mark on the icon when a page has a video.** Off by default: for this,
+  NETDownLow has to see what the pages you open load. Your browser asks you
+  first.
+- Command line: `ndl get <link>` with `--list`, `--quality`, `--only` and
+  `--record-for`.
+- **Not possible:** YouTube, videos with copy protection (DRM), and videos that
+  need your login.
+
+### Safer
+
+- A website can no longer lead a download into your own network behind a
+  proxy, or by changing its address after your browser looked it up.
+- Your company's proxy is found the way your browser finds it, and never gone
+  around.
+- If one download runs into an internal error, the others go on.
+- For companies: rules to switch videos off and to name internal sites.
+
+## v1.1.0 - 2026-12-23
+
+Safer, and easier to install.
+
+**Updating:** open the new setup file, then click the NETDownLow icon once.
+Downloads that were half finished start over once, because their progress is
+now kept in a safer place.
+
+### Easier to install
+
+- **One setup file.** Nothing to unzip and no admin rights. NETDownLow is
+  listed under "Installed apps", where you can remove it.
+- **For companies:** an MSI package for the whole PC, rules for Group Policy
+  and Intune, and a guide for administrators.
+- Starts on PCs without the Microsoft Visual C++ runtime.
+
+### Safer
+
+- **Checked by your antivirus** before a file appears under its name.
+- **You get the kind of file you clicked.** A website can no longer send a
+  program in place of a document.
+- **Harmless names.** Files that Windows acts on without a click, such as
+  shortcuts and desktop.ini, get ".download" at the end. Names can no longer
+  hide the real file type behind blanks.
+- **No detours into your network.** A download from the internet cannot be
+  sent on to your own PC or to devices in your network.
+- **Programs over insecure connections, and DLL files, stay with your
+  browser.** A new setting leaves all programs to your browser.
+- If your browser warns about a file after the download began, it goes back to
+  the browser.
+- An existing file is never replaced, also not one that appears during the
+  download.
+- A half-finished file placed in the Downloads folder by somebody else is no
+  longer continued.
+- Keys given for one website are not passed on when it redirects.
+- The programs no longer load DLL files lying next to them.
+- Command line: a file with the wrong checksum is not kept.
+
 ## v1.0.0 - 2026-12-22
 
 The first full release.
